@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student & Admin Login - Robotics Case Study</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7f9;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 1000px;
+      background: #fff;
+      margin: 40px auto;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    button {
+      background: #0077cc;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #005fa3;
+    }
+    .message {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    .success {
+      background: #e6ffed;
+      border: 1px solid #2ecc71;
+      color: #2ecc71;
+    }
+    .error {
+      background: #ffe6e6;
+      border: 1px solid #e74c3c;
+      color: #e74c3c;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #0077cc;
+      color: white;
+    }
+    tr:nth-child(even) { background: #f9f9f9; }
+    img {
+      max-width: 120px;
+      margin: 5px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="Register No or 'admin'" required>
+      
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter Password" required>
+      
+      <button type="submit">Login</button>
+    </form>
+    <div id="output"></div>
+  </div>
+
+  <script>
+    const students = {"2303732712121001": ["AJAYSHAKTHI S", "Anatomy of a Robot: The "Human Body" Analogy"], "2303732712121002": ["DEEPAK S", "The Anatomy of a Collaborative Welder and Machine-Tender"], "2303732712121003": ["DEVANANTHAM S", "Robotic-Assisted Cardiac Surgery Using the Da Vinci System: A Case Study"], "2303732712121004": ["EBINESAR P", "Minimally Invasive Prostatectomy with Robotic Precision"], "2303732712121005": ["HARIPRASATH S", "Improving Surgical Outcomes in Gynecology with Robotic Laparoscopy"], "2303732712121006": ["JANARTHANAN V", "Mako Robotic-Arm Assisted Surgery System Project"], "2303732712121007": ["KRISHNA R", "Robotic-Assisted Kidney Transplantation: A Step Toward Precision Urology"], "2303732712121008": ["LOGESH M", "Collaborative Robots - The Anatomy of a Safe Partner"], "2303732712121009": ["MOUNAPRADEEP S", "Concentric Tube Robots Project: The Anatomy of a Flexible Surgeon"], "2303732712121010": ["MUHAMMED HAROON KR", "Bionaut Labs Micro-Robots Project"], "2303732712121011": ["MUKTHA SEENUVASAN K", "Kawasaki Robotics Project"], "2303732712121012": ["MUHAMMED SHEMEEM ALI N", "Robotic Arc Welding - The Anatomy of the Kawasaki RS Series"], "2303732712121013": ["NAVANEETHAN A", "Case Study of Robotic Thoracic Surgery for Lung Cancer"], "2303732712121014": ["SANJEEV KUMAR M", "Design and Application of Robotic Exoskeletons in Post-Stroke Rehabilitation"], "2303732712121015": ["TAMILARASAN M", "Case Study on Robotic Arm Rehabilitation for Spinal Cord Injury Patients"], "2303732712121016": ["VIMAL RAJ M", "Robotic Palletizing - The Anatomy of High-Speed Stacking"], "2303732712121017": ["YOGESHWARAN S", "Using Brain-Computer Interface with Rehabilitation Robots for Motor Recovery"], "2303732712121018": ["PARTHASARATHY R", "Robotic Therapy for Parkinson’s Disease Patients"], "2303732712121301": ["LOGESH K M", "Intelligent Bionic Arm Controlled by EMG Signals: A Real-World Deployment"], "2303732712122001": ["ABINAYA A", "Lower-Limb Prosthetic Robots with Adaptive Control for Amputees"], "2303732712122002": ["ANITHA S", "Assistive Robotic Wheelchair with Voice and Gesture Control"], "2303732712122003": ["DEEPIKA D", "The Anatomy of a Master Painter"s Apprentice"], "2303732712122004": ["DHARANI J", "Smart Wearable Robots for Elderly Care and Mobility Assistance"], "2303732712122005": ["DHIVYA S", "AI-Powered Diagnostic Robot for Early Breast Cancer Detection"], "2303732712122006": ["GAYATHRI M", "Serpentine Robots - The Anatomy of High Mobility"], "2303732712122007": ["GOPIKA Y", "The Anatomy of a Medical Robot - The CyberKnife System"], "2303732712122008": ["JAANU R", "long absent"], "2303732712122009": ["JANANI L", "Robotic Vital Signs Monitoring System in Intensive Care Units"], "2303732712122010": ["JEEVAJOTHI R", "Biomimetic Humanoid Robots - The Anatomy of Emotion"], "2303732712122011": ["JEEVANYA G", "long absent"], "2303732712122012": ["KAMINI K", "The Choreography of Pick-and-Place: How Robots Use Coordinate Systems"], "2303732712122013": ["KANISHKA P", "Gait Training Robots for Children with Cerebral Palsy"], "2303732712122014": ["KANISHMA B", "The GPS of the Operating Room: Robot Coordinate Systems in Surgery"], "2303732712122015": ["KAVIYA K", "AI-Driven Patient Assistance Robots in Smart Hospitals"], "2303732712122016": ["KAVIYA P", "Autonomous Robots for Medicine Delivery in COVID Isolation Wards"], "2303732712122017": ["KEERTHIKA M", "The Anatomy of a Navigating Robot: How a Mobile Robot Knows Where It Is"], "2303732712122018": ["MADHUNISHA P", "Case Study on Robotic-Assisted Spine Surgery in Orthopedics"], "2303732712122019": ["MANJU S", "Sanitation Robots for Infection Control in Operation Theatres"], "2303732712122021": ["MYTHILI S", "The Anatomy of a Warehouse: The Kiva Robot System"], "2303732712122022": ["NIVETHA A", "Telepresence Robots for Remote Consultation During Pandemic"], "2303732712122023": ["PAVITHRA M", "Robotic Automation in Hospital Laboratories for Blood Testing"], "2303732712122024": ["PRIYADHARSHINI G", "Case Study on Robotic Pill Dispensing in Smart Pharmacies"], "2303732712122025": ["PRIYADHARSHINI M", "Robotic Ultrasound System for Remote and Emergency Diagnostics"], "2303732712122026": ["RAJESHWARI B", "Automated Biopsy Sample Handling Robot in Pathology Labs"], "2303732712122027": ["RITHIKA M", "The Articulated Welder - The Anatomy of the FANUC Arcmate"], "2303732712122028": ["SANDHIYA S", "Social Robots for Mental Health Monitoring of Elderly Patients"], "2303732712122029": ["SASI R", "The Anatomy of an Assembler - The Epson SCARA Robot"], "2303732712122030": ["SATHYA J", "Use of Robotic Surgery in Coronary Artery Bypass Grafting (CABG)"], "2303732712122031": ["SATHYA L", "The Anatomy of Speed - The FANUC Delta Robot"], "2303732712122032": ["SAVYA K", "The Anatomy of a Powerhouse - The KUKA KR QUANTEC"], "2303732712122033": ["SUBASRI R", "Robot Companion for Alzheimer’s and Dementia Patients"], "2303732712122034": ["SUBHASREE R", "Integration of AI in Robotic Neurosurgery for Brain Tumor Removal"], "2303732712122035": ["SUDHARSANA P", "Automated Robotic System for Sample Collection and COVID-19 Testing"], "2303732712122036": ["SWETHA P", "Remote Health Monitoring Robot for Chronic Disease Management"], "2303732712122037": ["THARANIKA S", "Robotic System for Eye Surgery"], "2303732712122038": ["THILAGAVATHI R", "Implementation of Robotic Arms in Tablet Packaging Lines"], "2303732712122039": ["THILOMATHI S", "The Anatomy of an Autonomous Mover - The Freight1500"], "2303732712122040": ["VAISALI D", "Neurosurgical Robot"], "2303732712122041": ["VAITHEESHWARI M", "Case Study on Robotic Dispensing Systems in Pharma Warehouses"], "2303732712122042": ["VASUKI R", "Use of SCARA Robots in Sterile Pharmaceutical Environments"], "2303732712122043": ["VASUNTHARADEVI S", "Automated Robotic Filling in Vaccine Manufacturing"], "2303732712122501": ["KARRTHIKA M", "Robotics in High-Throughput Drug Screening Facilities"]};
+
+    const presentationData = {};
+    const marksData = {};
+    const photosData = {};
+
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let username = document.getElementById("username").value.trim();
+      let password = document.getElementById("password").value.trim();
+      let output = document.getElementById("output");
+
+      if (username === "admin" && password === "admin@2025") {
+        renderAdminTable(output);
+        return;
+      }
+
+      if (students[username] && password === "bme@2025") {
+        let student = students[username];
+        let marks = marksData[username] || "-";
+        let uploaded = photosData[username] || [];
+
+        output.innerHTML = `
+          <div class="message success">
+            <h3>✅ Login Successful</h3>
+            <p><b>Register Number:</b> ${username}</p>
+            <p><b>Student Name:</b> ${student[0]}</p>
+            <p><b>Case Study Title:</b> ${student[1]}</p>
+            <p><b>Marks Awarded:</b> ${marks}</p>
+
+            <h4>📅 Enter Presentation Details</h4>
+            <form id="presentationForm">
+              <label for="date">Presentation Date</label>
+              <input type="date" id="date" required>
+              <label for="time">Presentation Time</label>
+              <input type="time" id="time" required>
+              <label for="venue">Venue</label>
+              <input type="text" id="venue" placeholder="Enter Venue" required>
+              <label for="guide">Guide Name</label>
+              <input type="text" id="guide" placeholder="Enter Guide Name" required>
+              <button type="submit">Save Presentation Details</button>
+            </form>
+            <div id="saveMsg"></div>
+
+            <h4>📷 Upload JPEG Images</h4>
+            <input type="file" id="photoUpload" accept=".jpg,.jpeg" multiple>
+            <button id="savePhotos">Save Photos</button>
+            <div id="photoMsg"></div>
+
+            <h4>📂 Uploaded Photos</h4>
+            <div id="photoGallery">${uploaded.map(p => `<img src="${p}">`).join("") || "No photos uploaded yet."}</div>
+          </div>
+        `;
+
+        document.getElementById("presentationForm").addEventListener("submit", function(ev) {
+          ev.preventDefault();
+          presentationData[username] = {
+            date: document.getElementById("date").value,
+            time: document.getElementById("time").value,
+            venue: document.getElementById("venue").value,
+            guide: document.getElementById("guide").value
+          };
+          document.getElementById("saveMsg").innerHTML = `<p style="color:green;"><b>✅ Presentation Details Saved!</b></p>`;
+        });
+
+        document.getElementById("savePhotos").addEventListener("click", function() {
+          let files = document.getElementById("photoUpload").files;
+          if (files.length === 0) {
+            document.getElementById("photoMsg").innerHTML = `<p style="color:red;">❌ Please select JPEG files.</p>`;
+            return;
+          }
+          let urls = [];
+          for (let f of files) {
+            if (f.type === "image/jpeg") {
+              urls.push(URL.createObjectURL(f));
+            }
+          }
+          if (!photosData[username]) photosData[username] = [];
+          photosData[username] = photosData[username].concat(urls);
+          document.getElementById("photoMsg").innerHTML = `<p style="color:green;">✅ Photos uploaded successfully!</p>`;
+          document.getElementById("photoGallery").innerHTML = photosData[username].map(p => `<img src="${p}">`).join("");
+        });
+
+      } else {
+        output.innerHTML = `<div class="message error">❌ Invalid Username or Password!</div>`;
+      }
+    });
+
+    function renderAdminTable(output) {
+      let table = `<div class="message success"><h3>✅ Admin Login Successful</h3>`;
+      table += `<table><tr><th>Reg.No</th><th>Student Name</th><th>Case Study Title</th>
+                <th>Date</th><th>Time</th><th>Venue</th><th>Guide</th><th>Marks</th><th>Photos</th><th>Action</th></tr>`;
+      for (let reg in students) {
+        let pres = presentationData[reg] || {};
+        let marks = marksData[reg] || "-";
+        let photos = photosData[reg] || [];
+
+        let photoHTML = photos.length > 0 
+          ? photos.map((p, i) => `
+              <div style="display:inline-block; text-align:center; margin:3px;">
+                <a href="${p}" target="_blank">
+                  <img src="${p}" style="max-width:80px; margin-bottom:3px; border-radius:4px; border:1px solid #ccc;">
+                </a><br>
+                <button style="background:#e74c3c; color:white; padding:3px 6px; font-size:12px; border:none; border-radius:4px; cursor:pointer;"
+                  onclick="deletePhoto('${reg}', ${i})">❌ Delete</button>
+              </div>
+            `).join("")
+          : "No photos";
+
+        table += `<tr>
+          <td>${reg}</td>
+          <td>${students[reg][0]}</td>
+          <td>${students[reg][1]}</td>
+          <td>${pres.date || "-"}</td>
+          <td>${pres.time || "-"}</td>
+          <td>${pres.venue || "-"}</td>
+          <td>${pres.guide || "-"}</td>
+          <td>${marks}</td>
+          <td>${photoHTML}</td>
+          <td><button onclick="editMarks('${reg}')">Edit Marks</button></td>
+        </tr>`;
+      }
+      table += `</table></div>`;
+      output.innerHTML = table;
+    }
+
+    function editMarks(reg) {
+      let newMarks = prompt("Enter marks for " + students[reg][0] + " (" + reg + "):", marksData[reg] || "");
+      if (newMarks !== null) {
+        marksData[reg] = newMarks;
+        renderAdminTable(document.getElementById("output"));
+      }
+    }
+
+    function deletePhoto(reg, index) {
+      if (confirm("Are you sure you want to delete this photo?")) {
+        photosData[reg].splice(index, 1);
+        renderAdminTable(document.getElementById("output"));
+      }
+    }
+  </script>
+</body>
+</html>
